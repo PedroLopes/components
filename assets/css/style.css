@@ -1,0 +1,292 @@
+/* components.plopes.org
+   Left pane parts sit on a breadboard, right pane parts on a green PCB:
+   the two surfaces are the visual identity. Everything else stays quiet. */
+
+@font-face { font-family: 'Barlow'; src: url('/assets/fonts/Barlow-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Barlow'; src: url('/assets/fonts/Barlow-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Barlow'; src: url('/assets/fonts/Barlow-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; src: url('/assets/fonts/BarlowCondensed-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+:root {
+  --page: #f1f3f2;
+  --ink: #16202a;
+  --ink-2: #2f3a44;
+  --muted: #5a6670;
+  --rule: #cdd4d8;
+  --accent: #1d5c3f;          /* solder-mask green */
+  --accent-ink: #ffffff;
+  --code-bg: #e2e7e8;
+  --hilite: #dcebe2;
+  --lv-common: #2a7748;
+  --lv-uncommon: #9a6210;
+  --lv-rare: #b0441a;
+  --lv-none: #737d86;
+  --bb-board: #f6f5f0;
+  --bb-hole: #cfcdc3;
+  --bb-ink: #3a4046;
+  --pcb-board: #1f5d40;
+  --silk: #eef3ee;
+  --wrap: 1440px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #121619;
+    --ink: #e4e9eb;
+    --ink-2: #c9d1d5;
+    --muted: #96a2aa;
+    --rule: #2b3439;
+    --accent: #62c08f;
+    --accent-ink: #0d1a13;
+    --code-bg: #222a2f;
+    --hilite: #1d3328;
+    --lv-common: #6ccb92;
+    --lv-uncommon: #e0a64a;
+    --lv-rare: #f08a5d;
+    --lv-none: #8d979f;
+    --bb-board: #dddcd4;
+    --bb-hole: #b7b5aa;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 17px/1.5 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-variant-numeric: lining-nums;
+}
+a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+abbr { text-decoration: none; }
+sup { font-size: 0.7em; line-height: 0; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  max-width: var(--wrap); margin: 0 auto; padding: 18px 28px;
+  display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+}
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: 0.005em; }
+.brand span { color: var(--muted); font-weight: 400; }
+.lookup { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lookup input {
+  font: inherit; font-size: 17px; color: var(--ink); background: transparent;
+  border: 1px solid var(--rule); border-radius: 4px; padding: 7px 11px; width: 230px;
+}
+.lookup input:focus-visible { border-color: var(--accent); outline-offset: 0; }
+.go {
+  font: inherit; font-weight: 600; font-size: 16px; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 4px; padding: 8px 16px;
+}
+
+/* segmented controls (type switch, drawing scale) */
+.type-switch, .scale { display: inline-flex; align-items: center; gap: 0; }
+.type-switch button, .scale button {
+  font: inherit; font-size: 15px; font-weight: 500; cursor: pointer;
+  color: var(--ink-2); background: transparent; border: 1px solid var(--rule); padding: 6px 12px;
+}
+.type-switch button:first-child, .scale button:first-of-type { border-radius: 4px 0 0 4px; }
+.type-switch button:last-child, .scale button:last-of-type { border-radius: 0 4px 4px 0; border-left: 0; }
+.type-switch button[aria-pressed="true"], .scale button[aria-pressed="true"] {
+  background: var(--ink); color: var(--page); border-color: var(--ink);
+}
+
+/* ---------- main ---------- */
+main { display: block; max-width: var(--wrap); margin: 0 auto; padding: 0 28px 56px; }
+main:focus { outline: none; }
+
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 32px; align-items: end;
+  padding: 34px 0 26px;
+}
+.hl {
+  grid-column: 1 / -1; margin: 0;
+  font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-weight: 600;
+  font-size: clamp(54px, 9vw, 104px); line-height: 0.92; letter-spacing: -0.012em;
+}
+.hl-unit { margin-left: 0.1em; }
+.hl-kind {
+  font-family: 'Barlow', sans-serif; font-weight: 400; font-size: 0.3em; letter-spacing: 0;
+  color: var(--muted); margin-left: 0.55em; white-space: nowrap;
+}
+.facts { max-width: 74ch; }
+.facts p { margin: 4px 0; color: var(--ink-2); }
+.facts .warn { color: var(--lv-rare); }
+.facts .note { color: var(--muted); }
+
+.scale { font-size: 15px; color: var(--muted); }
+.scale > span { margin-right: 10px; }
+
+.code {
+  display: inline-block; font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-weight: 600;
+  font-size: 1.02em; line-height: 1.35; letter-spacing: 0.02em;
+  background: var(--code-bg); color: var(--ink); border-radius: 3px; padding: 0 5px;
+}
+.code-na { color: var(--muted); background: transparent; }
+.code-blank { background: transparent; color: var(--muted); border: 1px dashed var(--rule); font-weight: 500; }
+
+/* ---------- the split ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--rule); }
+.pane { min-width: 0; padding-top: 22px; }
+.pane-tht { padding-right: 32px; border-right: 1px solid var(--rule); }
+.pane-smt { padding-left: 32px; }
+.pane-head h2 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.15; }
+.pane-head h2 abbr { font-weight: 400; color: var(--muted); margin-left: 4px; }
+.pane-head p { margin: 4px 0 0; color: var(--muted); font-size: 15.5px; }
+/* material swatch under each pane title: breadboard holes / PCB */
+.pane-head::after {
+  content: ''; display: block; height: 10px; margin-top: 14px; border-radius: 2px;
+}
+.pane-tht .pane-head::after {
+  background-color: var(--bb-board);
+  background-image: radial-gradient(circle at 50% 50%, var(--bb-hole) 0 2.2px, transparent 2.6px);
+  background-size: 9.6px 10px; box-shadow: inset 0 0 0 1px var(--rule);
+}
+.pane-smt .pane-head::after {
+  background-color: var(--pcb-board);
+  background-image: linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+  background-size: 8px 10px;
+}
+
+.part { padding: 26px 0 28px; border-bottom: 1px solid var(--rule); }
+.part:last-child { border-bottom: 0; }
+.part-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.part-head h3 { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.25; }
+.part-size { margin: 2px 0 0; color: var(--muted); font-size: 15.5px; }
+.avail { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+.avail::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.lv-common { color: var(--lv-common); }
+.lv-uncommon { color: var(--lv-uncommon); }
+.lv-rare { color: var(--lv-rare); }
+.lv-none { color: var(--lv-none); }
+.lv-none.avail::before { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
+.avail-why {
+  margin: 10px 0 0; padding: 2px 0 2px 12px; border-left: 3px solid currentColor;
+  font-size: 15.5px; max-width: 68ch;
+}
+.avail-why { color: var(--ink-2); }
+.avail-why.lv-common { border-color: var(--lv-common); }
+.avail-why.lv-uncommon { border-color: var(--lv-uncommon); }
+.avail-why.lv-rare { border-color: var(--lv-rare); }
+.avail-why.lv-none { border-color: var(--lv-none); }
+
+/* drawings */
+.fig { margin: 16px 0 6px; }
+.drawing {
+  display: block; height: auto;
+  border-radius: 3px;
+}
+/* One scale per column, so parts in a column compare honestly.
+   SMT is drawn at twice the through-hole scale. */
+.surface-bb  { width: min(100%, calc(var(--vbw) * 22px)); }
+.surface-pcb { width: min(100%, calc(var(--vbw) * 44px)); }
+.surface-bb { box-shadow: inset 0 0 0 1px var(--rule), 0 0 0 1px var(--rule); }
+.realsize .drawing { width: calc(var(--vbw) * 1mm); }
+.drawing.is-dim { opacity: 0.42; filter: grayscale(0.7); }
+.fig figcaption { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+
+.bb-board { fill: var(--bb-board); }
+.bb-hole { fill: var(--bb-hole); }
+.surface-bb { color: var(--bb-ink); }
+.pcb-board { fill: var(--pcb-board); }
+.pcb-grid { stroke: rgba(255, 255, 255, 0.07); }
+.pcb-grid-major { stroke: rgba(255, 255, 255, 0.15); }
+.surface-pcb { color: var(--silk); }
+.drawing .silk { fill: var(--silk); }
+.drawing .ol { stroke: rgba(0, 0, 0, 0.45); }
+.drawing .ol-light { stroke: rgba(255, 255, 255, 0.28); }
+.drawing .noband { stroke: #8b9095; stroke-dasharray: 0.25 0.18; }
+.drawing .ghost { opacity: 0.28; }
+
+/* reading tables */
+.bands { border-collapse: collapse; margin: 14px 0 4px; font-size: 16px; }
+.bands td { padding: 3px 14px 3px 0; vertical-align: middle; }
+.bands td:nth-child(3) { color: var(--muted); }
+.val { font-variant-numeric: tabular-nums; }
+.sw {
+  display: inline-block; width: 22px; height: 16px; border-radius: 3px; vertical-align: middle;
+  background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22);
+}
+.sw-none { background: transparent; box-shadow: inset 0 0 0 1px var(--muted); background-image: linear-gradient(135deg, transparent 46%, var(--muted) 46% 54%, transparent 54%); }
+.calc { margin: 10px 0 0; font-size: 17px; }
+.calc .eq { color: var(--muted); padding: 0 2px; }
+
+.codes { border-collapse: collapse; width: 100%; margin: 14px 0 0; font-size: 15.5px; }
+.codes th { text-align: left; font-weight: 500; font-size: 13.5px; color: var(--muted); padding: 0 12px 6px 0; border-bottom: 1px solid var(--rule); }
+.codes td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.codes td:first-child { white-space: nowrap; }
+.codes tr:last-child td { border-bottom: 0; }
+
+.notes { margin: 14px 0 0; padding-left: 1.15em; max-width: 68ch; color: var(--ink-2); font-size: 16px; }
+.notes li { margin: 5px 0; }
+.notes li::marker { color: var(--muted); }
+.notes strong { color: var(--ink); font-weight: 600; }
+.find { margin: 14px 0 0; font-size: 14.5px; color: var(--muted); }
+
+/* ---------- reference ---------- */
+.ref { margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--rule); }
+.ref h2 { margin: 0 0 6px; font-size: 24px; font-weight: 600; }
+.ref > p { margin: 0 0 14px; color: var(--muted); max-width: 72ch; }
+.ref h3 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px 36px; margin-top: 14px; }
+.ref-table { border-collapse: collapse; font-size: 15.5px; }
+.ref-table th { text-align: left; font-weight: 500; font-size: 13.5px; color: var(--muted); padding: 0 14px 6px 4px; border-bottom: 1px solid var(--rule); }
+.ref-table td { padding: 4px 14px 4px 4px; border-bottom: 1px solid var(--rule); }
+.ref-table tr.used td { background: var(--hilite); }
+@media (min-width: 900px) { .ref-grid .span2 { grid-column: span 2; } }
+.landing-figure { margin: 18px 0 0; }
+.landing-figure .drawing { width: min(100%, 520px); }
+
+/* ---------- landing / errors ---------- */
+.landing { padding: 48px 0 24px; max-width: 980px; }
+.landing-title {
+  margin: 0; font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-weight: 600;
+  font-size: clamp(40px, 6vw, 68px); line-height: 1; letter-spacing: -0.01em;
+}
+.lede { font-size: 19px; color: var(--ink-2); max-width: 60ch; margin: 14px 0 0; }
+.url-demo {
+  margin: 30px 0 8px; font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-weight: 600;
+  font-size: clamp(26px, 4.4vw, 46px); line-height: 1.1; overflow-wrap: anywhere;
+}
+.url-demo span:first-child { color: var(--muted); }
+.url-demo .seg-val { color: var(--accent); }
+.landing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 48px; margin-top: 28px; }
+.landing-grid h2 { margin: 0; font-size: 24px; font-weight: 600; }
+.landing-grid p { color: var(--ink-2); max-width: 52ch; }
+.examples { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.examples a {
+  display: inline-block; text-decoration: none; color: var(--ink); font-size: 16px;
+  border: 1px solid var(--rule); border-radius: 4px; padding: 4px 10px;
+}
+.examples a:hover { border-color: var(--accent); color: var(--accent); }
+.error .landing-title { font-size: clamp(32px, 4.5vw, 52px); }
+
+/* ---------- footer ---------- */
+.footer { max-width: var(--wrap); margin: 0 auto; padding: 22px 28px 40px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14.5px; }
+.footer p { margin: 4px 0; }
+
+/* ---------- narrow screens: panes stack, nothing is hidden ---------- */
+@media (max-width: 900px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .pane-tht { padding-right: 0; border-right: 0; border-bottom: 2px solid var(--rule); padding-bottom: 8px; }
+  .pane-smt { padding-left: 0; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .topbar, main, .footer { padding-left: 16px; padding-right: 16px; }
+  .lookup input { width: 100%; flex: 1 1 160px; }
+  .codes thead { display: none; }
+  .codes tr { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .codes td { border: 0; padding: 0; }
+  .codes td:nth-child(2) { color: var(--muted); }
+  .codes td:nth-child(3) { grid-column: 1 / -1; }
+}
+@media print {
+  .topbar, .scale, .find, .footer { display: none; }
+  .split { grid-template-columns: 1fr 1fr; }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>components.plopes.org</title>
+  <meta name="description" content="See any resistor or capacitor value as through-hole and surface-mount parts, with color codes and markings explained.">
+  <meta name="color-scheme" content="light dark">
+  <!-- Absolute paths: this same file is served for /resistor/100 etc. -->
+  <link rel="preload" href="/assets/fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='14.5' width='30' height='3' rx='1.5' fill='%23999'/%3E%3Crect x='8' y='9' width='16' height='14' rx='4' fill='%23dcc69a'/%3E%3Crect x='11' y='9' width='2.4' height='14' fill='%237a4321'/%3E%3Crect x='15' y='9' width='2.4' height='14' fill='%23161616'/%3E%3Crect x='19.5' y='9' width='2.4' height='14' fill='%23c9a23c'/%3E%3C/svg%3E">
+  <script type="module" src="/assets/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a id="home" class="brand" href="/" data-nav>components<span>.plopes.org</span></a>
+    <form id="lookup" class="lookup" role="search" autocomplete="off">
+      <div class="type-switch" role="group" aria-label="Component type">
+        <button type="button" data-type="resistor" aria-pressed="true">Resistor</button>
+        <button type="button" data-type="capacitor" aria-pressed="false">Capacitor</button>
+      </div>
+      <label class="visually-hidden" for="lookup-value">Value</label>
+      <input id="lookup-value" name="value" type="text" inputmode="text" spellcheck="false" placeholder="4k7, 100K, 0R47">
+      <button type="submit" class="go">Show</button>
+    </form>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <noscript><p class="landing">This page draws components with JavaScript. Please enable it.</p></noscript>
+  </main>
+
+  <footer class="footer">
+    <p>Built for the <a href="https://lab.plopes.org">Human Computer Integration Lab</a>. Everything is computed in your browser; nothing is looked up online.</p>
+    <p>Sizes and availability are typical catalog values. Always check the datasheet of the part you buy.</p>
+  </footer>
+</body>
+</html>
