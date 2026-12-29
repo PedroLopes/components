@@ -5,7 +5,7 @@ Every value is computed in the browser from small embedded tables (`assets/js/da
 
 ## Want to see it live?
 
-Just test it at [[https://components.plopes.org/]]
+Just test it at [components.plopes.org](https://components.plopes.org/)
 
 ## URLs
 
