@@ -3,6 +3,10 @@
 Static site: `index.html` + ES-module JavaScript. No build step, no server code, no API calls.
 Every value is computed in the browser from small embedded tables (`assets/js/data.js`).
 
+## Want to see it live?
+
+Just test it at [[https://components.plopes.org/]]
+
 ## URLs
 
     /resistor/100          100 Ω
