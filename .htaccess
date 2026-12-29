@@ -1,0 +1,16 @@
+# components.plopes.org — serve index.html for any path that isn't a real file,
+# so /resistor/100 and /capacitor/100u/16V all load the same page.
+# Needs Apache 2.2.16+ (mod_dir, on by default). No mod_rewrite required.
+FallbackResource /index.html
+
+# Make sure ES modules and fonts get the right types (most Apache configs already do).
+AddType text/javascript .js
+AddType font/woff2 .woff2
+
+# Fallback if FallbackResource is unavailable: comment the line above and use this.
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{REQUEST_FILENAME} !-f
+#   RewriteCond %{REQUEST_FILENAME} !-d
+#   RewriteRule ^ /index.html [L]
+# </IfModule>
